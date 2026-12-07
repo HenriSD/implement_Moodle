@@ -23,7 +23,7 @@ data "aws_ami" "amazon_linux_2023" {
 # NÃO crie aws_iam_role — o Learn Lab bloqueia criação de roles IAM
 # ---------------------------------------------------------------------------
 data "aws_iam_instance_profile" "lab_role" {
-  name = "LabRole"
+  name = "LabInstanceProfile"
 }
 
 # ---------------------------------------------------------------------------

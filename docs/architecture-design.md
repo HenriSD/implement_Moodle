@@ -8,6 +8,16 @@ O Moodle é executado em contêiner Docker na EC2, iniciado automaticamente no b
 
 As decisões de arquitetura foram guiadas pelas restrições do Learner Lab: sem criação de IAM roles, sem Route 53, sem ACM e sem CloudFront. O `LabRole` pré-existente é referenciado via data source para a instância EC2.
 
+## Evidências do Ambiente Local
+
+### Docker Compose — containers rodando
+
+![Docker Compose PS](img/dockercomposeps.png)
+
+### Moodle acessível em localhost:8080
+
+![Moodle localhost](img/localhostmoodle.png)
+
 ## Diagrama de Arquitetura
 
 ```

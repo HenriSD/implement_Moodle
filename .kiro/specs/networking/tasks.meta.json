@@ -1,0 +1,162 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "2.1 Adicionar recurso `aws_vpc \"main\"` com `cidr_block = var.vpc_cidr`, `enable_dns_hostnames = true`, `enable_dns_support = true`": [
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653352536
+      },
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653368573
+      }
+    ],
+    "2.2 Adicionar recurso `aws_subnet \"public\"` com CIDR `10.0.1.0/24`, AZ `us-east-1a`, `map_public_ip_on_launch = true`": [
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653352652
+      },
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653371615
+      }
+    ],
+    "2.3 Adicionar recurso `aws_subnet \"private_a\"` com CIDR `10.0.2.0/24`, AZ `us-east-1a`, sem `map_public_ip_on_launch`": [
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653352712
+      },
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653372018
+      }
+    ],
+    "2.4 Adicionar recurso `aws_subnet \"private_b\"` com CIDR `10.0.3.0/24`, AZ `us-east-1b`, sem `map_public_ip_on_launch`": [
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653352747
+      },
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653372792
+      }
+    ],
+    "3.1 Adicionar recurso `aws_internet_gateway \"main\"` com `vpc_id = aws_vpc.main.id`": [
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653352790
+      },
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653373207
+      }
+    ],
+    "3.2 Adicionar recurso `aws_route_table \"public\"` com rota `0.0.0.0/0` apontando para o IGW": [
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653352827
+      },
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653373875
+      }
+    ],
+    "3.3 Adicionar recurso `aws_route_table_association \"public\"` associando a subnet pública à route table pública (sem associação para subnets privadas)": [
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653352856
+      },
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653374270
+      }
+    ],
+    "4.1 Adicionar recurso `aws_security_group \"ec2\"` com ingress TCP 80 de `0.0.0.0/0`, ingress TCP 22 de `var.ssh_allowed_cidr`, e egress irrestrito": [
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653352892
+      },
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653375014
+      }
+    ],
+    "4.2 Adicionar recurso `aws_security_group \"rds\"` com ingress TCP 5432 sourced em `security_groups = [aws_security_group.ec2.id]` — nunca `cidr_blocks`": [
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653352936
+      },
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653375534
+      }
+    ],
+    "5.1 Adicionar output `vpc_id = aws_vpc.main.id`": [
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653352987
+      }
+    ],
+    "5.2 Adicionar output `public_subnet_id = aws_subnet.public.id`": [
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653353020
+      }
+    ],
+    "5.3 Adicionar output `private_subnet_ids` como lista com `aws_subnet.private_a.id` e `aws_subnet.private_b.id`": [
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653353050
+      }
+    ],
+    "5.4 Adicionar output `ec2_security_group_id = aws_security_group.ec2.id`": [
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653353093
+      }
+    ],
+    "5.5 Adicionar output `rds_security_group_id = aws_security_group.rds.id`": [
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653353128
+      }
+    ],
+    "6.1 Executar `terraform fmt` no diretório `terraform/modules/networking/` e corrigir qualquer divergência": [
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653353158
+      }
+    ],
+    "6.2 Executar `terraform init -backend=false` e `terraform validate` a partir de `terraform/` e confirmar saída sem erros": [
+      {
+        "executionId": "bbf597eb-c635-45fd-a0af-9df5d49c852f",
+        "chatSessionId": "sess_3fb680fa-e090-40a7-be0d-d9d67d58509c",
+        "timestamp": 1796653353193
+      }
+    ]
+  }
+}

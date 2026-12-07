@@ -46,7 +46,9 @@ web_modules/
 
 # TypeScript cache
 *.tsbuildinfo
-.kiro/
+# Configurações internas do Kiro IDE (exceto specs que são entregáveis da prova)
+.kiro/*
+!.kiro/specs/
 
 # Optional npm cache directory
 .npm

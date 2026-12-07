@@ -35,17 +35,17 @@
 ### Entregável 4 — CI/CD
 
 - [x] `terraform-plan.yml`: [.github/workflows/terraform-plan.yml](https://github.com/HenriSD/implement_Moodle/blob/main/.github/workflows/terraform-plan.yml)
-- [ ] Screenshot da execução no GitHub Actions: *(atualizar após execução do workflow)*
+- [x] Screenshot da execução no GitHub Actions: [docs/img/actions-workflow.png](https://github.com/HenriSD/implement_Moodle/blob/main/docs/img/actions-workflow.png)
 
 ### Entregável 5 — Kiro e Kiro Workflows
 
 - [x] Spec do Kiro em `.kiro/specs/`: [.kiro/specs/networking/](https://github.com/HenriSD/implement_Moodle/tree/main/.kiro/specs/networking)
-- [ ] Screenshot do Kiro Workflow: *(atualizar após execução do workflow)*
+- [x] Screenshot do Kiro Workflow: [docs/img/kiro-workflow.png](https://github.com/HenriSD/implement_Moodle/blob/main/docs/img/kiro-workflow.png)
 - [x] Descrição: O Kiro foi utilizado para criar a Spec do módulo `networking` via fluxo `/spec`, gerando os arquivos `requirements.md`, `design.md` e `tasks.md` com 8 requisitos, 4 correctness properties de segurança e o plano de implementação completo. Em seguida, as tasks foram executadas pelo Kiro, que criou os três arquivos do módulo (`main.tf`, `variables.tf`, `outputs.tf`) com todos os recursos de rede definidos no design. O uso do Kiro acelerou a implementação do módulo mais complexo e garantiu que os invariantes de segurança (SG do RDS nunca com `cidr_blocks` aberto) ficassem documentados e verificáveis.
 
 ### Entregável 6 — Organização
 
-- [ ] Screenshot `pytest -v` passando: *(adicionar após rodar os testes)*
+- [x] Screenshot `pytest -v` passando: [docs/img/pytest.png](https://github.com/HenriSD/implement_Moodle/blob/main/docs/img/pytest.png)
 - [x] Commits semânticos presentes: [histórico de commits](https://github.com/HenriSD/implement_Moodle/commits/main)
 
 ## Observações

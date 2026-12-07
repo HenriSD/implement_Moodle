@@ -25,7 +25,7 @@ mkdir -p /opt/moodle/docker
 cat > /opt/moodle/docker/docker-compose.yml << 'COMPOSE'
 services:
   moodle:
-    image: bitnami/moodle:4
+    image: bitnami/moodle:4.1
     restart: unless-stopped
     ports:
       - "80:8080"

@@ -1,0 +1,11 @@
+# TODO: Copie este arquivo para terraform.tfvars e preencha os valores reais.
+# NUNCA commite o terraform.tfvars — ele já está no .gitignore.
+
+aws_region        = "us-east-1"
+project_name      = "moodle-challenge"
+ec2_instance_type = "t3.medium"
+ec2_public_key    = ""   # TODO: cole aqui o conteúdo de: cat ~/.ssh/id_rsa.pub
+ssh_allowed_cidr  = "0.0.0.0/0"   # TODO: restrinja ao seu IP: "SEU.IP.AQUI/32"
+db_name           = "moodle"
+db_username       = ""   # TODO: escolha um nome de usuário
+db_password       = ""   # TODO: use uma senha forte

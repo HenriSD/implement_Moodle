@@ -126,6 +126,41 @@ O script realiza **3 verificações** em sequência, com até 3 tentativas (inte
 
 ## Infraestrutura AWS com Terraform
 
+Os módulos Terraform estão implementados em `terraform/modules/`. Para provisionar a infraestrutura:
+
+```bash
+# 1. Entre no diretório terraform/
+cd terraform/
+
+# 2. Copie o arquivo de variáveis e preencha com seus valores
+cp terraform.tfvars.example terraform.tfvars
+# Edite terraform.tfvars com: ec2_public_key, db_username, db_password
+
+# 3. Inicialize o Terraform
+terraform init
+
+# 4. Valide a configuração
+terraform validate
+
+# 5. Visualize o plano
+terraform plan
+
+# 6. Aplique a infraestrutura
+terraform apply
+```
+
+Após o apply, os outputs mostram a URL pública do Moodle:
+
+```bash
+# Obter a URL pública do Moodle
+terraform output ec2_public_dns
+
+# Validar que o Moodle está respondendo
+./scripts/health-check.sh http://$(terraform output -raw ec2_public_dns)
+```
+
+> **Restrições do AWS Learn Lab:** use sempre `us-east-1`. Não crie IAM roles — use `LabInstanceProfile` via data source. Credenciais expiram em ~4h; atualize antes de rodar o apply.
+
 O template **não** entrega os módulos Terraform funcionais — eles são sua tarefa no desafio. A estrutura esperada é composta por **3 módulos** que você cria dentro de `terraform/modules/`:
 
 | Módulo | Recursos a provisionar |

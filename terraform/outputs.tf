@@ -1,13 +1,13 @@
-# TODO: Após terraform apply, use ec2_public_dns para acessar o Moodle: http://<ec2_public_dns>
+# TODO: Após terraform apply, use public_dns para acessar o Moodle: http://<public_dns>
 
 output "ec2_public_dns" {
   description = "DNS público da EC2 para acessar o Moodle."
-  value       = module.compute.ec2_public_dns
+  value       = module.compute.public_dns
 }
 
 output "ec2_public_ip" {
   description = "IP público da EC2."
-  value       = module.compute.ec2_public_ip
+  value       = module.compute.public_ip
 }
 
 output "rds_endpoint" {

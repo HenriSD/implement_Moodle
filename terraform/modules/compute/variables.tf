@@ -18,7 +18,7 @@ variable "ec2_security_group_id" {
 variable "ec2_instance_type" {
   description = "Tipo da instância EC2."
   type        = string
-  default     = "t3.medium"
+  default     = "t3.micro"
 }
 
 variable "ec2_public_key" {

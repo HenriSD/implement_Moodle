@@ -85,6 +85,7 @@ VPC principal com CIDR `10.0.0.0/16` na região `us-east-1`. `enable_dns_hostnam
 | Nome | Tipo | CIDR | AZ | Recurso hospedado |
 |---|---|---|---|---|
 | `public` | Pública | 10.0.1.0/24 | us-east-1a | Instância EC2 (Moodle) |
+| `public_b` | Pública | 10.0.4.0/24 | us-east-1b | Subnet pública secundária |
 | `private_a` | Privada | 10.0.2.0/24 | us-east-1a | RDS PostgreSQL |
 | `private_b` | Privada | 10.0.3.0/24 | us-east-1b | DB Subnet Group (2ª AZ) |
 

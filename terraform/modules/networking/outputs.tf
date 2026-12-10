@@ -6,8 +6,13 @@ output "vpc_id" {
 }
 
 output "public_subnet_id" {
-  description = "ID of the public subnet (us-east-1a) where the EC2 instance will be placed."
+  description = "ID da subnet pública principal (us-east-1a) onde a EC2 será colocada."
   value       = aws_subnet.public.id
+}
+
+output "public_subnet_ids" {
+  description = "Lista de IDs das subnets públicas (us-east-1a e us-east-1b)."
+  value       = [aws_subnet.public.id, aws_subnet.public_b.id]
 }
 
 output "private_subnet_ids" {
